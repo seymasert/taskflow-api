@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "Login sayfası tasarımı",
+    "description": "Kullanıcı giriş ekranının arayüz tasarımı hazırlanacak",
+    "status": "completed",
+    "priority": "high",
+    "assignee": "seyma",
+    "dueDate": "2026-12-05",
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-04T15:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "REST API endpoint listesi",
+    "description": "Görev modülü için endpoint listesi ve veri modeli çıkarılacak",
+    "status": "in-progress",
+    "priority": "medium",
+    "assignee": "musa",
+    "dueDate": "2026-12-12",
+    "createdAt": "2026-12-02T10:15:00.000Z",
+    "updatedAt": "2026-12-02T10:15:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Veritabanı yedekleme planı",
+    "description": "Haftalık yedekleme senaryosu belirlenecek",
+    "status": "todo",
+    "priority": "low",
+    "assignee": "ayse",
+    "dueDate": "2026-12-20",
+    "createdAt": "2026-12-03T13:45:00.000Z",
+    "updatedAt": "2026-12-03T13:45:00.000Z"
+  }
+]

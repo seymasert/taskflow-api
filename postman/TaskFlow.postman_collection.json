@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "TaskFlow API - CRUD Testleri",
+    "description": "TaskFlow Görev Yönetim API'si için temel CRUD test istekleri",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "1 - Görev Ekleme (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman ile API testi\",\n  \"description\": \"Tüm CRUD uçları Postman üzerinden test edilecek\",\n  \"priority\": \"high\",\n  \"status\": \"todo\",\n  \"assignee\": \"seyma\",\n  \"dueDate\": \"2026-12-14\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2 - Görev Listeleme (GET)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks" }
+    },
+    {
+      "name": "3 - Görev Detayı (GET /:id)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/4" }
+    },
+    {
+      "name": "4 - Görev Güncelleme (PUT /:id)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/tasks/4",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\",\n  \"priority\": \"medium\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5 - Görev Silme (DELETE /:id)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/4" }
+    },
+    {
+      "name": "Ekstra - Duruma Göre Filtreleme",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?status=completed" }
+    },
+    {
+      "name": "Ekstra - Hatalı İstek (title yok → 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/tasks",
+        "body": { "mode": "raw", "raw": "{\n  \"priority\": \"high\"\n}" }
+      }
+    }
+  ]
+}
